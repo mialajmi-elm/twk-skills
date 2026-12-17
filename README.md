@@ -2,6 +2,12 @@
 
 An independent toolkit for developers building embedded services inside Tawakkalna. The first skill, [twk-dev](skills/twk-dev/SKILL.md), covers new builds, integration, debugging, review and submission preparation across web frameworks. The guides are in English and cover Arabic and English application behavior.
 
+## Typed integrations
+
+Ask "Add camera permission handling to my Tawakkalna app" or "Audit my TWK declarations against the installed helper." For implementation tasks, twk-dev checks for active declarations and a service, then creates or corrects the affected contracts. Review requests produce findings only.
+
+The [type guide](skills/twk-dev/references/type-definitions.md) includes a read-only audit for projects with TypeScript 5.x. The [service guide](skills/twk-dev/references/service-integration.md) covers adaptation and testing. Templates cover a verified subset of the v1.7 object layout. Check the methods and payloads for your actual host.
+
 ## Install
 
 Use a current Node.js installation with npx and Git. Run from the project that should receive the skill. Choose one source. Replace OWNER, HOST and GROUP with the actual repository details after hosting. No public repository is assumed.
