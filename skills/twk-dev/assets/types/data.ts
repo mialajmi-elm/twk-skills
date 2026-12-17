@@ -119,6 +119,8 @@ export interface NationalAddress {
     section_type: string;
     address_en: string;
     address_ar: string;
+    latitude: number;
+    longitude: number;
   };
 }
 

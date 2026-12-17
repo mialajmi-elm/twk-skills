@@ -1,6 +1,6 @@
 import type { TwkCall, TwkDeviceInfo, TwkPermission, TwkToken, EmptyResult } from "./twk-responses";
 import type {
-  Gender, BloodType, MaritalStatus, MediaType, ShareStatus, UrlType, LogType, MethodType,
+  Gender, BloodType, MaritalStatus, MediaType, ShareMimeType, ShareStatus, UrlType, LogType, MethodType,
   CalendarEventRecurringType, CalendarEventReminderType, CalendarEventReminderBeforeType, WalletPickerType
 } from "./twk-enums";
 import type {
@@ -115,7 +115,7 @@ export interface TwkHelper {
   /** Ask to share the current screen. No payload is specified. */
   shareScreenShot(): TwkCall<EmptyResult | "" | null>;
   /** Share Base64 content under the given filename and MIME type. */
-  share(fileName: string, content: string, mimeType: string): TwkCall<{ status: ShareStatus }>;
+  share(fileName: string, content: string, mimeType: ShareMimeType | `image/${string}` | `text/${string}`): TwkCall<{ status: ShareStatus }>;
   /** Capture a photo after camera authorization. Permission: CameraAccess. */
   getCameraPhoto(): TwkCall<Media<typeof MediaType.Image>>;
   /** Capture a video after camera authorization. Permission: CameraAccess. */
@@ -142,10 +142,10 @@ export interface TwkHelper {
   getRawData(file: string): TwkCall<Media<typeof MediaType.File>>;
   /** Check liveness using camera. Permission: livenessCheckCamera. */
   livenessCheckCamera(configurations?: LivenessConfiguration[]): TwkCall<LivenessImage>;
-  /** Check liveness using image from gallery. Result fields are undocumented. Narrow before use. */
-  livenessCheckImageFromGallery(configurations?: LivenessConfiguration[]): TwkCall<Record<string, unknown>>;
-  /** Check liveness using image from files. Result fields are undocumented. Narrow before use. */
-  livenessCheckImageFromFiles(configurations?: LivenessConfiguration[]): TwkCall<Record<string, unknown>>;
+  /** Check liveness using image from gallery. Permission: livenessCheckImageFromGallery. */
+  livenessCheckImageFromGallery(configurations?: LivenessConfiguration[]): TwkCall<LivenessImage>;
+  /** Check liveness using image from files. Permission: livenessCheckImageFromFiles. */
+  livenessCheckImageFromFiles(configurations?: LivenessConfiguration[]): TwkCall<LivenessImage>;
   /** Scan a QR code. Treat the decoded text as untrusted. Permission: Scanning Code. */
   scanCode(): TwkCall<{ value: string }>;
   /** Scan passport MRZ lines with an optional timeout in seconds. Permission: openPassportMRZScannerCamera. */

@@ -126,3 +126,54 @@ export const TwkErrorReason = {
 } as const;
 /** A value from {@link TwkErrorReason}. */
 export type TwkErrorReason = (typeof TwkErrorReason)[keyof typeof TwkErrorReason];
+
+/** Common share MIME types. Other image and text subtypes require host support. */
+export const ShareMimeType = { Png: "image/png", Pdf: "application/pdf", PlainText: "text/plain" } as const;
+/** A value from {@link ShareMimeType}. */
+export type ShareMimeType = (typeof ShareMimeType)[keyof typeof ShareMimeType];
+
+/** Selected documented platform codes. Interpret codes in the context of the failing method. */
+export const KnownErrorCode = {
+  NoPassports: 204,
+  BetaUnauthorized: 401,
+  Cancelled: 444,
+  Offline: 1000003,
+  PermissionDenied: 1000006,
+  InvalidService: 1000007,
+  TokenUnavailable: 1000008,
+  ConnectionUnavailable: 1000011,
+  ImageMissing: 1000012,
+  UnsupportedShareType: 1000014,
+  InvalidShareContent: 1000015,
+  ServiceNotFound: 1000016,
+  UnknownCurrency: 1000020,
+  ScanTimeout: 1000022,
+  InvalidUrl: 10000017,
+  InvalidUrlType: 10000018,
+} as const;
+/** A value from {@link KnownErrorCode}. */
+export type KnownErrorCode = (typeof KnownErrorCode)[keyof typeof KnownErrorCode];
+
+/** Calendar validation and partner errors. Backend-specific codes can also occur. */
+export const CalendarErrorCode = {
+  TitleRequired: 104003,
+  TitleTooLong: 104004,
+  DescriptionRequired: 104005,
+  DescriptionTooLong: 104006,
+  StartDateRequired: 104007,
+  EndDateRequired: 104008,
+  InvalidDateOrder: 104009,
+  StartTimeRequired: 104010,
+  EndTimeRequired: 104011,
+  InvalidTimeOrder: 104012,
+  InvalidRecurrence: 104013,
+  InvalidReminder: 104014,
+  InvalidQr: 104016,
+  QrTooLong: 104017,
+  InvalidLatitude: 104018,
+  InvalidLongitude: 104019,
+  PartnerMissing: 100008,
+  EnqueueFailed: 100009,
+} as const;
+/** A value from {@link CalendarErrorCode}. */
+export type CalendarErrorCode = (typeof CalendarErrorCode)[keyof typeof CalendarErrorCode];
