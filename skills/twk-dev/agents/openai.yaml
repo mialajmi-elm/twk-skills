@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tawakkalna Embedded Services Developer"
+  short_description: "Build and review Tawakkalna embedded services"
+  default_prompt: "Use $twk-dev to review this Tawakkalna embedded service and identify the highest-priority fixes."
