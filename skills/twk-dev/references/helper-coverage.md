@@ -4,6 +4,50 @@ Checked 2026-12-17 against the [portal](https://devportal.tawakkalna.sa/embedded
 
 The table reports argument counts including optional arguments, success payloads before service normalization, portal permission or environment when identified, and observed script presence. A dash means no specific permission was established. It does not waive authorization. The versions are observations, not minimum host guarantees. JS 1.7 also exposed V2.startApiIntercept, absent in 1.14. Keep that legacy declaration local to builds that ship it.
 
+## Mock profile audit
+
+Checked all 35 entries in the [official profile](https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json) on 2026-12-17. SHA-256 of the audited JSON (UTF-8) is `3AADF9BA0851603B3BC88F796C5D9E04E39EEC4C76DA81E74A0E798D0A4CF776`. Endpoint paths below have a leading slash for comparison. Only the mock `return` object is compared with the success payload. See [how to rerun the check](type-definitions.md#check-the-official-mock-profile).
+
+Of 34 helper matches, 29 fit the existing types and five needed changes. The dependents sample has no matching public method in JS 1.14. The fixture has no entries for getUserDisabilityType or deleteCalendarEvent, so their result fields remain unknown.
+
+| Normalized endpoint | Helper | Observation |
+| --- | --- | --- |
+| `/user_data/user_type` | `TWK.getUserType` | Matched |
+| `/user_data/marital_status` | `TWK.getUserMaritalStatus` | Matched |
+| `/user_data/user_birth_city` | `TWK.getUserBirthCity` | Matched |
+| `/user_data/health_status` | `TWK.getUserHealthStatus` | Inferred string label. Possible values unspecified. |
+| `/user_data/user_id` | `TWK.getUserId` | Matched |
+| `/user_data/id_expiry_date` | `TWK.getUserIdExpiryDate` | Matched |
+| `/user_data/iqama_type` | `TWK.getUserIqamaType` | Matched |
+| `/user_data/user_document_number` | `TWK.getUserDocumentNumber` | Allowed numeric document_type alongside documented strings. |
+| `/user_data/full_name` | `TWK.getUserFullName` | Matched |
+| `/v2/user_data/full_name` | `TWK.V2.getUserFullName` | Matched |
+| `/user_data/blood_type` | `TWK.getUserBloodType` | Matched |
+| `/user_data/degree_type` | `TWK.getUserDegreeType` | Matched |
+| `/user_data/user_location` | `TWK.getUserLocation` | Matched |
+| `/user_data/national_address` | `TWK.getUserNationalAddress` | Matched |
+| `/user_data/nationality_name` | `TWK.getUserNationality` | Matched |
+| `/v2/user_data/nationality_name` | `TWK.V2.getUserNationality` | Inferred numeric code and bilingual names. |
+| `/user_data/nationality_iso` | `TWK.getUserNationalityISO` | Matched |
+| `/user_data/occupation` | `TWK.getUserOccupation` | Matched |
+| `/user_data/mobile_number` | `TWK.getUserMobileNumber` | Matched |
+| `/user_data/birth_date` | `TWK.getUserBirthDate` | Matched |
+| `/user_data/dependents` | — | MockDependents describes the sample only. |
+| `/user_data/gender` | `TWK.getUserGender` | Matched |
+| `/authenticate/biometric` | `TWK.authenticateBiometric` | Matched |
+| `/authenticate/generatetoken` | `TWK.generateToken` | Matched |
+| `/v2/authenticate/generatetoken` | `TWK.V2.generateToken` | Matched |
+| `/user_data/violations/unpaid` | `TWK.getUserUnPaidViolations` | Matched |
+| `/user_data/violations/paid` | `TWK.getUserPaidViolations` | Matched |
+| `/user_data/vehicles` | `TWK.getUserVehicles` | Added optional last_periodic_inspection_date. |
+| `/v2/user_data/vehicles` | `TWK.V2.getUserVehicles` | Inferred bilingual registration fields, dates and identifiers. |
+| `/user_data/family_members` | `TWK.getUserFamilyMembers` | Matched |
+| `/v2/user_data/family_members` | `TWK.V2.getUserFamilyMembers` | Matched |
+| `/user_data/sponsors` | `TWK.getUserSponsors` | Matched |
+| `/v2/user_data/sponsors` | `TWK.V2.getUserSponsors` | Matched |
+| `/user_data/passports` | `TWK.getUserPassports` | Matched |
+| `/user_data/email` | `TWK.getUserEmail` | Matched |
+
 ## Contract differences
 
 - The service unwraps successful results. Both token calls return a string. Device info always uses numeric DeviceAppearance. Permission queries retain the granted flag. requestCameraPermission returns it directly.
@@ -121,9 +165,9 @@ The table reports argument counts including optional arguments, success payloads
 | Method | Args | Success payload | Permission or environment | Observed JS |
 | --- | ---: | --- | --- | --- |
 | `V2.generateToken` | 0 | `TwkToken` | Generate Access Token | 1.7, 1.14 |
-| `getUserHealthStatus` | 0 | `Record<string, unknown>` | — | 1.7, 1.14 |
+| `getUserHealthStatus` | 0 | `HealthStatus` | — | 1.7, 1.14 |
 | `getUserDisabilityType` | 0 | `Record<string, unknown>` | — | 1.7, 1.14 |
-| `V2.getUserNationality` | 0 | `Record<string, unknown>` | — | 1.14 |
-| `V2.getUserVehicles` | 0 | `Record<string, unknown>` | — | 1.14 |
+| `V2.getUserNationality` | 0 | `NationalityV2` | — | 1.14 |
+| `V2.getUserVehicles` | 0 | `{ vehicles: VehicleV2[] }` | — | 1.14 |
 | `logConsolErrors` | 0 | `void` | — | 1.14 |
 | `startApiIntercept` | 0 | `void` | — | 1.7, 1.14 |
