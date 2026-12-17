@@ -74,32 +74,56 @@ export class TwkV2Service {
     return method<TwkV2, K>(this.resolveHost()?.V2, key);
   }
 
-  /** Read both Arabic and English names. Permission: Full Name. */
+  /**
+   * Read both Arabic and English names. Permission: Full Name.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /v2/user_data/full_name
+   */
   getUserFullName() {
     return read(() => this.get("getUserFullName")());
   }
 
-  /** List family members with bilingual names. Supply both ages and gender together for a filtered query. Permission: Family Members. */
+  /**
+   * List family members with bilingual names. Supply both ages and gender together for a filtered query. Permission: Family Members.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /v2/user_data/family_members
+   */
   getUserFamilyMembers(...args: Parameters<TwkV2["getUserFamilyMembers"]>) {
     return read(() => this.get("getUserFamilyMembers")(...args));
   }
 
-  /** List sponsors with bilingual names. Supply both ages and gender together for a filtered query. Permission: Sponsors. */
+  /**
+   * List sponsors with bilingual names. Supply both ages and gender together for a filtered query. Permission: Sponsors.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /v2/user_data/sponsors
+   */
   getUserSponsors(...args: Parameters<TwkV2["getUserSponsors"]>) {
     return read(() => this.get("getUserSponsors")(...args));
   }
 
-  /** Request a V2 session JWT for the registered service. Permission: Generate Access Token. Returns the JWT string. */
+  /**
+   * Request a V2 session JWT for the registered service. Permission: Generate Access Token. Returns the JWT string.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /v2/authenticate/generatetoken
+   */
   async generateToken() {
     return tokenOf(await read(() => this.get("generateToken")()));
   }
 
-  /** Read nationality. Verify permission and narrow undocumented fields before use. Returns opaque fields requiring host-specific validation. */
+  /**
+   * Read the nationality code and both localized names. Inferred from mock data. Verify permission and host behavior.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /v2/user_data/nationality_name
+   */
   getUserNationality() {
     return read(() => this.get("getUserNationality")());
   }
 
-  /** Read vehicles. Verify permission and narrow undocumented fields before use. Returns opaque fields requiring host-specific validation. */
+  /**
+   * Read bilingual vehicle registrations and inspection dates. Inferred from mock data. Verify permission and host behavior.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /v2/user_data/vehicles
+   */
   getUserVehicles() {
     return read(() => this.get("getUserVehicles")());
   }
@@ -119,57 +143,101 @@ export class TwkService {
     return method<TwkHelper, K>(this.resolveHost(), key);
   }
 
-  /** Read the user’s occupation. Permission: Occupation. */
+  /**
+   * Read the user’s occupation. Permission: Occupation.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /user_data/occupation
+   */
   getUserOccupation() {
     return read(() => this.get("getUserOccupation")());
   }
 
-  /** Read the degree description. Permission: Degree Name. */
+  /**
+   * Read the degree description. Permission: Degree Name.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /user_data/degree_type
+   */
   getUserDegreeType() {
     return read(() => this.get("getUserDegreeType")());
   }
 
-  /** Request the registered service JWT. Keep it in memory. Permission: Generate Access Token. Returns the JWT string. */
+  /**
+   * Request the registered service JWT. Keep it in memory. Permission: Generate Access Token. Returns the JWT string.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /authenticate/generatetoken
+   */
   async generateToken() {
     return tokenOf(await read(() => this.get("generateToken")()));
   }
 
-  /** Request biometric authentication and inspect authorized. */
+  /**
+   * Request biometric authentication and inspect authorized.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /authenticate/biometric
+   */
   authenticateBiometric() {
     return read(() => this.get("authenticateBiometric")());
   }
 
-  /** Read the birth date in host format. Permission: Birth Date. */
+  /**
+   * Read the birth date in host format. Permission: Birth Date.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /user_data/birth_date
+   */
   getUserBirthDate() {
     return read(() => this.get("getUserBirthDate")());
   }
 
-  /** Read the localized full name. Permission: Full Name. */
+  /**
+   * Read the localized full name. Permission: Full Name.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /user_data/full_name
+   */
   getUserFullName() {
     return read(() => this.get("getUserFullName")());
   }
 
-  /** Read the user classification code. Permission: User Type. */
+  /**
+   * Read the user classification code. Permission: User Type.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /user_data/user_type
+   */
   getUserType() {
     return read(() => this.get("getUserType")());
   }
 
-  /** Read the host identifier for display, never for authorization. */
+  /**
+   * Read the host identifier for display, never for authorization.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /user_data/user_id
+   */
   getUserId() {
     return read(() => this.get("getUserId")());
   }
 
-  /** Read ID expiry in both calendars. Permission: ID Number. */
+  /**
+   * Read ID expiry in both calendars. Permission: ID Number.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /user_data/id_expiry_date
+   */
   getUserIdExpiryDate() {
     return read(() => this.get("getUserIdExpiryDate")());
   }
 
-  /** Read the profile gender code. Permission: Gender. */
+  /**
+   * Read the profile gender code. Permission: Gender.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /user_data/gender
+   */
   getUserGender() {
     return read(() => this.get("getUserGender")());
   }
 
-  /** Read the localized nationality. Permission: Nationality. */
+  /**
+   * Read the localized nationality. Permission: Nationality.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /user_data/nationality_name
+   */
   getUserNationality() {
     return read(() => this.get("getUserNationality")());
   }
@@ -179,22 +247,38 @@ export class TwkService {
     return read(() => this.get("getUserProfilePhoto")());
   }
 
-  /** Read the nationality ISO code. Permission: Nationality ISO. */
+  /**
+   * Read the nationality ISO code. Permission: Nationality ISO.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /user_data/nationality_iso
+   */
   getUserNationalityISO() {
     return read(() => this.get("getUserNationalityISO")());
   }
 
-  /** Read residency type and bilingual descriptions. Permission: UserIqamaType. */
+  /**
+   * Read residency type and bilingual descriptions. Permission: UserIqamaType.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /user_data/iqama_type
+   */
   getUserIqamaType() {
     return read(() => this.get("getUserIqamaType")());
   }
 
-  /** Read the bilingual birth city. Permission: UserBirthCity. */
+  /**
+   * Read the bilingual birth city. Permission: UserBirthCity.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /user_data/user_birth_city
+   */
   getUserBirthCity() {
     return read(() => this.get("getUserBirthCity")());
   }
 
-  /** Read document identity fields and check field spelling. Permission: UserDocumentNumber. */
+  /**
+   * Read document identity fields and check field spelling. Permission: UserDocumentNumber.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /user_data/user_document_number
+   */
   getUserDocumentNumber() {
     return read(() => this.get("getUserDocumentNumber")());
   }
@@ -204,22 +288,38 @@ export class TwkService {
     return read(() => this.get("getPlainUserProfilePhoto")());
   }
 
-  /** Read the numeric blood group. Permission: Blood Type. */
+  /**
+   * Read the numeric blood group. Permission: Blood Type.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /user_data/blood_type
+   */
   getUserBloodType() {
     return read(() => this.get("getUserBloodType")());
   }
 
-  /** Read marital status. Known labels are non-exhaustive. Permission: Marital Status. */
+  /**
+   * Read marital status. Known labels are non-exhaustive. Permission: Marital Status.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /user_data/marital_status
+   */
   getUserMaritalStatus() {
     return read(() => this.get("getUserMaritalStatus")());
   }
 
-  /** List family members. Supply both ages and gender together for a filtered query. Permission: Family Members. */
+  /**
+   * List family members. Supply both ages and gender together for a filtered query. Permission: Family Members.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /user_data/family_members
+   */
   getUserFamilyMembers(...args: Parameters<TwkHelper["getUserFamilyMembers"]>) {
     return read(() => this.get("getUserFamilyMembers")(...args));
   }
 
-  /** List sponsors. Supply both ages and gender together for a filtered query. Permission: Sponsors. */
+  /**
+   * List sponsors. Supply both ages and gender together for a filtered query. Permission: Sponsors.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /user_data/sponsors
+   */
   getUserSponsors(...args: Parameters<TwkHelper["getUserSponsors"]>) {
     return read(() => this.get("getUserSponsors")(...args));
   }
@@ -234,17 +334,29 @@ export class TwkService {
     return read(() => this.get("getPlainImage")(...args));
   }
 
-  /** Read registered vehicles. Permission: Vehicles. */
+  /**
+   * Read registered vehicles. Permission: Vehicles.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /user_data/vehicles
+   */
   getUserVehicles() {
     return read(() => this.get("getUserVehicles")());
   }
 
-  /** Read unpaid traffic violations. Permission: Violations. */
+  /**
+   * Read unpaid traffic violations. Permission: Violations.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /user_data/violations/unpaid
+   */
   getUserUnPaidViolations() {
     return read(() => this.get("getUserUnPaidViolations")());
   }
 
-  /** Read paid traffic violations. Permission: Violations. */
+  /**
+   * Read paid traffic violations. Permission: Violations.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /user_data/violations/paid
+   */
   getUserPaidViolations() {
     return read(() => this.get("getUserPaidViolations")());
   }
@@ -259,12 +371,20 @@ export class TwkService {
     return read(() => this.get("getUserVehicleInsurance")(...args));
   }
 
-  /** Read the address list and primary flags. Permission: National Address. */
+  /**
+   * Read the address list and primary flags. Permission: National Address.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /user_data/national_address
+   */
   getUserNationalAddress() {
     return read(() => this.get("getUserNationalAddress")());
   }
 
-  /** Read the current location with user consent. Permission: Location. */
+  /**
+   * Read the current location with user consent. Permission: Location.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /user_data/user_location
+   */
   getUserLocation() {
     return read(() => this.get("getUserLocation")());
   }
@@ -283,17 +403,29 @@ export class TwkService {
     return { ...data, appearance };
   }
 
-  /** Read the account email. Permission: UserEmail. */
+  /**
+   * Read the account email. Permission: UserEmail.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /user_data/email
+   */
   getUserEmail() {
     return read(() => this.get("getUserEmail")());
   }
 
-  /** Read the phone number with its dialing prefix. Permission: Phone Number. */
+  /**
+   * Read the phone number with its dialing prefix. Permission: Phone Number.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /user_data/mobile_number
+   */
   getUserMobileNumber() {
     return read(() => this.get("getUserMobileNumber")());
   }
 
-  /** Read user and family passport records. Permission: UserPassports. */
+  /**
+   * Read user and family passport records. Permission: UserPassports.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /user_data/passports
+   */
   getUserPassports() {
     return read(() => this.get("getUserPassports")());
   }
@@ -493,7 +625,11 @@ export class TwkService {
     return read(() => this.get("sendPaymentData")(...args));
   }
 
-  /** Read health status. Verify permission and narrow undocumented fields before use. Returns opaque fields requiring host-specific validation. */
+  /**
+   * Read the health status label. Inferred from mock data. Verify permission and host behavior.
+   * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+   * @endpoint /user_data/health_status
+   */
   getUserHealthStatus() {
     return read(() => this.get("getUserHealthStatus")());
   }
