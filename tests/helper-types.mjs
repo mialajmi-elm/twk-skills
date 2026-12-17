@@ -30,9 +30,9 @@ test("strict compilation, host binding, success, denial and failure", async () =
     import { DeviceAppearance } from "./types/twk-enums"
     const theme: Promise<DeviceAppearance> = new TwkService().getDeviceInfo().then(d => d.appearance)
     const token: Promise<string> = new TwkService().generateToken()
-    window.TWK?.setPaymentConfiguration(["ok"], ["cancel"], "ok.html", "cancel.html")
+    window.TWK?.setPaymentConfiguration?.(["ok"], ["cancel"], "ok.html", "cancel.html")
     // @ts-expect-error The callback lists cannot be strings.
-    window.TWK?.setPaymentConfiguration("ok", "cancel", "ok.html", "cancel.html")
+    window.TWK?.setPaymentConfiguration?.("ok", "cancel", "ok.html", "cancel.html")
     // @ts-expect-error Unverified methods must not silently type-check.
     window.TWK?.madeUpMethod()
   `)
