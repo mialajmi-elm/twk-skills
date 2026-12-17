@@ -1,6 +1,6 @@
 ---
 name: twk-dev
-description: Build, integrate, debug, review and package Tawakkalna embedded services (TWK mini apps). Use for the Tawakkalna WebView, twkHelper.js, TWK permissions, JWT authentication, payments, emulator issues and submission checks. Skip generic web tasks without a Tawakkalna connection.
+description: Build, integrate, debug, review and package Tawakkalna embedded services (TWK mini apps). Use for the Tawakkalna WebView, twkHelper.js types and service wrappers, TWK permissions, JWT authentication, payments, emulator issues and submission checks. Skip generic web tasks without a Tawakkalna connection.
 ---
 
 # Tawakkalna Embedded Services Developer
@@ -22,6 +22,8 @@ Read only the matching guide(s) below. Paths are relative to this skill. Follow 
 | Reproduction, mock profiles, device checks | [Testing](references/testing.md) |
 | Review against platform guidance | [Compliance](references/compliance.md) |
 | Submission or resource sizing | [Release](references/release.md) |
+
+Before adding or changing TWK calls, [check or create the helper declarations](references/type-definitions.md) and [reuse or create a typed service](references/service-integration.md). For a type audit or review, report gaps without editing unless fixes were requested. Keep unrelated methods and features out of scope.
 
 For specific bridge calls, open the relevant contract guide directly.
 
