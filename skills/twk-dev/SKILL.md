@@ -36,6 +36,6 @@ Use named const objects with derived value types for documented finite sets. Pre
 - [Documents, cards and calendar](references/twk-helper/products.md)
 - [Payment redirects and analytics](references/twk-helper/payments.md)
 
-Verify exact method spelling, namespace, permission and response against the shipped helper and the linked portal detail before changing integration code. Resolve differences by version and host. Report missing evidence instead of inventing an API. Keep identity verification server-side and never expose tokens or personal payloads in examples or diagnostics.
+Verify exact method spelling, namespace, permission and response against the shipped helper and the linked portal detail before changing integration code. For ambiguous payloads, [check the official mock profile](references/type-definitions.md#check-the-official-mock-profile) and distinguish sample evidence from documented behavior. Resolve differences by version and host. Report missing evidence instead of inventing an API. Keep identity verification server-side and never expose tokens or personal payloads in examples or diagnostics.
 
 Make the requested change or deliver findings for a review. Test the affected success and failure paths. State what ran, what still needs a real WebView or partner configuration, and which platform assumptions remain unverified. A preparation request ends at local validation unless publication was requested.

@@ -27,3 +27,15 @@ Omit method names for an inventory of all detected methods. An intentionally par
 Check parameter order, optionality, overloads, nullability, array elements, numeric mappings and actual call sites manually. The audit compares declared parameter counts and detects common untyped returns and explicit payment array guards. It cannot infer payload schemas or guarantee behavior. In the 1.7 and 1.14 four-argument payment wrappers both callback lists are arrays and the return is synchronous void. Other versions may only expose the [native payment bridge](twk-helper/payments.md).
 
 Model resolved success and failure separately when supported. Verify rejection paths and non-JSON results. Prefer unknown with narrowing for uncertain payloads. Then [expose the requested capability](service-integration.md), run the project's type checker and cover invalid inputs with tests.
+
+## Check the official mock profile
+
+Obtain the public JSON from [Testing Tools](https://devportal.tawakkalna.sa/embedded-services/testing-tools/). Keep the file outside version control. From a trusted project with TypeScript 5.x, check it against the installed skill templates using the [offline profile checker](../scripts/audit-mock-profile.mjs).
+
+```sh
+node /path/to/twk-dev/scripts/audit-mock-profile.mjs /path/to/mock_profile.json
+```
+
+The checker uses raw method JSDoc `@endpoint` tags to pair mock paths with declarations. It normalizes leading slashes, preserves V2, and type-checks each return value in memory, including nested arrays. It reports missing, duplicate and unmapped paths as well as TypeScript diagnostics. Exit 0 indicates compatibility with the tested samples, 1 means findings and 2 means invalid input or setup. The [audit table](helper-coverage.md#mock-profile-audit) records the tested version and exceptions.
+
+When a response is incomplete in the portal, compare all relevant mock rows against the installed helper's exact endpoint. Add a linked `@source` and normalized `@endpoint` to the raw method, service and affected payload types. Mark inferred fields, preserve documented alternatives and leave uncertain fields open. A single mock cannot establish production nullability, permissions or a closed set of values. Never invent a public method solely because a route exists in a mock.
