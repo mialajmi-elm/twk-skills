@@ -1,7 +1,7 @@
 // Run from a TypeScript project. Compile and execute only these synthetic fixtures.
 import assert from "node:assert/strict"
 import { spawnSync } from "node:child_process"
-import { cpSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
+import { cpSync, readFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import { tmpdir } from "node:os"
 import { join, resolve } from "node:path"
@@ -29,6 +29,20 @@ test("strict compilation, host binding, success, denial and failure", async () =
     import { TwkService } from "./twk-service"
     import { DeviceAppearance } from "./types/twk-enums"
     const theme: Promise<DeviceAppearance> = new TwkService().getDeviceInfo().then(d => d.appearance)
+    import { BloodType, Gender, UrlType, LivenessCheckConfigurationType as Key } from "./types/twk-enums"
+    const service = new TwkService()
+    const blood: Promise<BloodType> = service.getUserBloodType().then(d => d.blood_type)
+    service.getUserSponsors(18, 30, Gender.Male)
+    service.openUrl("https://example.org", UrlType.Http)
+    service.livenessCheckCamera([{ configurationType: Key.FaceDetectionEnabled, configurationValue: true }])
+    // @ts-expect-error Detection switches are booleans.
+    service.livenessCheckCamera([{ configurationType: Key.FaceDetectionEnabled, configurationValue: 1 }])
+    // @ts-expect-error URL scheme codes are finite.
+    service.openUrl("https://example.org", 99)
+    // @ts-expect-error Arbitrary attachment types are not supported.
+    service.share("test.bin", "", "application/octet-stream")
+    // @ts-expect-error V2 exposes separate localized names.
+    service.V2.getUserFullName().then(person => person.full_name)
     const token: Promise<string> = new TwkService().generateToken()
     window.TWK?.setPaymentConfiguration?.(["ok"], ["cancel"], "ok.html", "cancel.html")
     // @ts-expect-error The callback lists cannot be strings.
@@ -121,4 +135,60 @@ test("audit detects drift, respects method scope and never executes the helper",
   const clean = JSON.parse(run(0, script, js, template, "TWK.V2.generateToken", "TWK.setPaymentConfiguration"))
   assert.deepEqual(clean.issues, [])
   run(2, script, fixture("unknown.js", "window.TWK = load()"), types)
+})
+
+test("coverage table, declared methods, JSDoc and service forwarding agree", async () => {
+  const ts = require("typescript")
+  const guide = readFileSync(join(root, "references/helper-coverage.md"), "utf8")
+  const inventory = new Map(guide.split("\n").filter(line => line.startsWith("| ") &&
+    line.includes("`") && line.includes("1.14")).map(line => {
+    const [, method] = line.split("`")
+    return [method, Number(line.split("|")[2])]
+  }))
+  assert.equal(inventory.size, 81)
+  const methods = new Map()
+  const assets = join(root, "assets")
+  for (const file of ["twk-service.ts", ...require("node:fs").readdirSync(join(assets, "types")).map(f => "types/" + f)]) {
+    const source = ts.createSourceFile(file, readFileSync(join(assets, file), "utf8"), ts.ScriptTarget.Latest, true)
+    for (const decl of source.statements) {
+      if (!decl.modifiers?.some(m => m.kind === ts.SyntaxKind.ExportKeyword)) continue
+      assert.ok(decl.jsDoc?.length, "Missing doc for " + decl.getText().slice(0, 65))
+      for (const member of decl.members ?? []) {
+        if (!ts.isMethodSignature(member) && !ts.isMethodDeclaration(member)) continue
+        if (member.modifiers?.some(m => m.kind === ts.SyntaxKind.PrivateKeyword)) continue
+        const name = member.name.getText()
+        assert.ok(member.jsDoc?.length, "Missing doc for " + name)
+        if (file === "types/twk.d.ts")
+          methods.set((decl.name.text === "TwkV2" ? "V2." : "") + name, member.parameters.length)
+      }
+    }
+  }
+  assert.deepEqual(methods, inventory)
+  const consumer = fixture("forward.ts", 'export { TwkService } from "./assets/twk-service"')
+  cpSync(assets, join(dir, "assets"), { recursive: true })
+  run(0, require.resolve("typescript/bin/tsc"), "--strict", "--target", "es2020",
+    "--module", "commonjs", "--outDir", join(dir, "forward"), consumer)
+  const { TwkService } = require(join(dir, "forward/forward.js"))
+  const { KnownErrorCode } = require(join(dir, "forward/assets/types/twk-enums.js"))
+  const host = { V2: {} }
+  const service = new TwkService(() => host)
+  for (const [key, arity] of inventory) {
+    const v2 = key.startsWith("V2.")
+    const receiver = v2 ? host.V2 : host
+    const target = v2 ? service.V2 : service
+    const name = key.split(".").pop()
+    const args = Array.from({ length: arity }, (_, index) => index)
+    const sync = ["setPaymentConfiguration", "startApiIntercept", "logConsolErrors"].includes(name)
+    const calls = []
+    receiver[name] = function (...received) {
+      calls.push([this === receiver, received])
+      if (!sync) return Promise.resolve({ success: false, result: { code: KnownErrorCode.PermissionDenied } })
+    }
+    if (sync) assert.equal(target[name](...args), undefined)
+    else await assert.rejects(target[name](...args), { reason: "failed", code: KnownErrorCode.PermissionDenied })
+    assert.deepEqual(calls, [[true, args]], key)
+    delete receiver[name]
+    if (sync) assert.throws(() => target[name](...args), { reason: "unavailable" })
+    else await assert.rejects(target[name](...args), { reason: "unavailable" })
+  }
 })
