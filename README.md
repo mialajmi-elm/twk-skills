@@ -6,7 +6,7 @@ An independent toolkit for developers building embedded services inside Tawakkal
 
 Ask "Add camera permission handling to my Tawakkalna app" or "Audit my TWK declarations against the installed helper." For implementation tasks, twk-dev checks for active declarations and a service, then creates or corrects the affected contracts. Review requests produce findings only.
 
-The [type guide](skills/twk-dev/references/type-definitions.md) includes a read-only audit for projects with TypeScript 5.x. The [service guide](skills/twk-dev/references/service-integration.md) covers adaptation and testing. Templates cover a verified subset of the v1.7 object layout. Check the methods and payloads for your actual host.
+The [type guide](skills/twk-dev/references/type-definitions.md) includes a read-only audit for projects with TypeScript 5.x. The [service guide](skills/twk-dev/references/service-integration.md) covers adaptation and testing. The [coverage table](skills/twk-dev/references/helper-coverage.md) maps 74 portal entries and seven additional methods to the 81 JavaScript 1.14 bindings. The TypeScript service supports hosts exposing a subset. Named values and JSDoc are included. Check the methods and payloads for your actual host.
 
 ## Install
 

@@ -6,9 +6,13 @@ Locate the script actually shipped by the build. Check HTML, asset rules, helper
 
 Search the project and dependencies for Window augmentation, global TWK, helper interfaces, module declarations, generated clients and JSDoc. Check the application tsconfig, includes, type roots and imports. A declaration outside the compilation may only need wiring. Inspect the current wrapper and its callers before changing names or optionality.
 
-- **Absent** — Create a project-local declaration in the existing type layout. Start with [twk.d.ts](../assets/types/twk.d.ts), [responses](../assets/types/twk-responses.ts) and [numeric constants](../assets/types/twk-enums.ts). Adapt imports and remove unverified or unused members. Add the verified methods the feature needs. The assets model a subset of the v1.7 object layout, not a complete SDK. Use type-only imports for interfaces. Keep runtime constants in real modules.
+- **Absent** — Create a project-local declaration in the existing type layout. Start with [twk.d.ts](../assets/types/twk.d.ts), [responses](../assets/types/twk-responses.ts) and [named constants](../assets/types/twk-enums.ts). Copy the referenced type modules together, preserving their relative imports. The [coverage table](helper-coverage.md) maps the 1.14 surface. Window.TWK is partial so older hosts can omit methods. If you trim declarations, trim corresponding service calls and imports together. Use type-only imports for interfaces. Keep runtime constants in real modules.
 - **Present** — Reconcile the relevant declarations in place. Preserve compatible exports and namespace structure. Fix source definitions or generator inputs for generated code. Avoid editing dependency files or introducing a second conflicting Window definition. For an explicit full audit cover all available methods and flag unverified ones.
 - **JavaScript project** — Use local .d.ts files for editor support and JSDoc imports on the JavaScript adapter. Preserve the build language. Do not add a TypeScript build solely to consume the skill.
+
+## Model finite sets
+
+Export a module-local const object with `as const` and derive its value union with `typeof Name[keyof typeof Name]`. Use the named type in signatures and the object in comparisons. Use a discriminated union for a code that determines the payload, as in [liveness configuration](../assets/types/supported-technologies.ts). Use native boolean for binary decisions. Keep examples such as document categories, locales, currencies and provider-specific errors open unless the contract provides a complete list. Check case and numeric encodings in the installed script. Write JSDoc on exported types and public methods and test rejected values at compile time.
 
 ## Compare signatures
 
@@ -20,6 +24,6 @@ node /path/to/twk-dev/scripts/audit-helper-types.mjs path/to/twkhelper.js path/t
 
 Omit method names for an inventory of all detected methods. An intentionally partial declaration will show uncovered methods. Exit 0 means no selected structural differences, 1 means review findings, 2 means unsupported input or tool failure. Do a manual comparison for dynamic or bundled helpers, indirect globals, complex augmentations or unsupported compiler versions. Do not install dependencies just for this check.
 
-Check parameter order, optionality, overloads, nullability, array elements, numeric mappings and actual call sites manually. The audit compares declared parameter counts and detects common untyped returns and explicit payment array guards. It cannot infer payload schemas or guarantee behavior. In the v1.7 four-argument payment wrapper both callback lists are arrays and the return is synchronous void. Other versions may only expose the [native payment bridge](twk-helper/payments.md).
+Check parameter order, optionality, overloads, nullability, array elements, numeric mappings and actual call sites manually. The audit compares declared parameter counts and detects common untyped returns and explicit payment array guards. It cannot infer payload schemas or guarantee behavior. In the 1.7 and 1.14 four-argument payment wrappers both callback lists are arrays and the return is synchronous void. Other versions may only expose the [native payment bridge](twk-helper/payments.md).
 
 Model resolved success and failure separately when supported. Verify rejection paths and non-JSON results. Prefer unknown with narrowing for uncertain payloads. Then [expose the requested capability](service-integration.md), run the project's type checker and cover invalid inputs with tests.
