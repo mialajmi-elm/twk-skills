@@ -4,14 +4,18 @@ Use the narrowest method for the task. Check the category's method detail, decla
 
 [Device information](https://devportal.tawakkalna.sa/embedded-services/twk-helper-library/data/function-details?name=TWK.getDeviceInfo%28%29) uses **Device Information → Device Specifications**. The payload includes app_language and appearance. Normalize only recognized values.
 
+In TypeScript, use the [shared DeviceAppearance constants](../../assets/types/twk-enums.ts). The standalone JavaScript example defines their equivalents locally.
+
 ```js
+const DeviceAppearance = Object.freeze({ Light: 1, Dark: 2 })
+
 async function hostTheme(twk, fallback) {
   try {
     const reply = await twk.getDeviceInfo()
     if (reply?.success === false) return fallback
     switch (String(reply?.result?.appearance)) {
-      case "1": return "light"
-      case "2": return "dark"
+      case String(DeviceAppearance.Light): return "light"
+      case String(DeviceAppearance.Dark): return "dark"
       default: return fallback
     }
   } catch {

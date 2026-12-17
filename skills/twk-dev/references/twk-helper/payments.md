@@ -1,6 +1,6 @@
 # Two different payment interfaces
 
-The [redirection guide](https://devportal.tawakkalna.sa/embedded-services/twk-helper-library/payments/function-details?name=setPaymentConfiguration%28%29) labels the operation setPaymentConfiguration. Its JavaScript sample calls PaymentConfigInterface.paymentConfig with a JSON string and expects no return value. Verify this bridge on the target host before enabling the flow. Do not assume a TWK.setPaymentConfiguration method.
+The [redirection guide](https://devportal.tawakkalna.sa/embedded-services/twk-helper-library/payments/function-details?name=setPaymentConfiguration%28%29) labels the operation setPaymentConfiguration. Its JavaScript sample calls PaymentConfigInterface.paymentConfig with a JSON string and expects no return value. Verify this bridge on the target host before enabling the flow. The JS 1.14 wrapper TWK.setPaymentConfiguration accepts two string arrays followed by the two page names. Prefer that wrapper when available. Use the [payment types](../../assets/types/payments.ts) for direct bridge integration.
 
 ```js
 function configureReturn(bridge, successUrl, failureUrl) {

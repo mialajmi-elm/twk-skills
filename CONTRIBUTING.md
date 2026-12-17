@@ -15,6 +15,12 @@ python -m unittest discover -s tests -v
 npx skills add . --list
 ```
 
+For the helper tests, run the following from a trusted project with TypeScript 5.x installed, using the absolute path to this checkout. The compiler is resolved from the current directory. The tests create and remove a temporary fixture without writing into the project.
+
+```sh
+node --test /path/to/twk-skills/tests/helper-types.mjs
+```
+
 Run the skill-creator quick_validate.py validator on skills/twk-dev if available. For each of codex, claude-code, github-copilot and cursor create a fresh temporary project, then run `npx skills add /absolute/path/to/twk-skills -s twk-dev -a AGENT -y`. Compare installed files with source and start a new session in each available client. Keep installation evidence separate from runtime tests.
 
 Try [these tasks](examples/README.md) with and without explicit invocation. Verify that an authentication issue selects only relevant guides, a payment callback does not authorize fulfillment, and an unrelated CSS task does not need this skill. Record unavailable clients and device checks. Test real applications privately and keep evidence outside this checkout.
