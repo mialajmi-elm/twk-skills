@@ -25,7 +25,9 @@ Read only the matching guide(s) below. Paths are relative to this skill. Follow 
 
 Before adding or changing TWK calls, [check or create the helper declarations](references/type-definitions.md) and [reuse or create a typed service](references/service-integration.md). For a type audit or review, report gaps without editing unless fixes were requested. Keep unrelated methods and features out of scope.
 
-For specific bridge calls, open the relevant contract guide directly.
+For specific bridge calls, open the relevant contract guide directly. Consult the [coverage table](references/helper-coverage.md) for method availability, argument counts, documented permissions and version conflicts.
+
+Use named const objects with derived value types for documented finite sets. Preserve the wire representation and normalize only at the service boundary. Keep booleans as booleans and allow unlisted values for open-ended examples. Document public methods and exported types with JSDoc, including meaningful parameter, permission, failure and version constraints.
 
 - [Device and user data](references/twk-helper/data.md)
 - [Permissions, media and navigation](references/twk-helper/interactive-procedures.md)
