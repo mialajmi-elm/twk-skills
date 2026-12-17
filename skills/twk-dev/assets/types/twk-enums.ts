@@ -13,3 +13,116 @@ export type MethodType = (typeof MethodType)[keyof typeof MethodType];
 export const DeviceAppearance = { Light: 1, Dark: 2 } as const;
 /** A value from {@link DeviceAppearance}. */
 export type DeviceAppearance = (typeof DeviceAppearance)[keyof typeof DeviceAppearance];
+
+/** Gender codes in profile and family data. */
+export const Gender = { Male: 1, Female: 2 } as const;
+/** A value from {@link Gender}. */
+export type Gender = (typeof Gender)[keyof typeof Gender];
+
+/** Numeric profile blood groups. O negative precedes O positive. */
+export const BloodType = {
+  APositive: 1,
+  ANegative: 2,
+  BPositive: 3,
+  BNegative: 4,
+  ABPositive: 5,
+  ABNegative: 6,
+  ONegative: 7,
+  OPositive: 8,
+} as const;
+/** A value from {@link BloodType}. */
+export type BloodType = (typeof BloodType)[keyof typeof BloodType];
+
+/** Known status examples. Future host values may differ. */
+export const MaritalStatus = { Single: "single", Married: "married" } as const;
+/** A value from {@link MaritalStatus}. */
+export type MaritalStatus = (typeof MaritalStatus)[keyof typeof MaritalStatus];
+
+/** Content kind returned by file and media selectors. */
+export const MediaType = { Image: "image", Video: "video", File: "file" } as const;
+/** A value from {@link MediaType}. */
+export type MediaType = (typeof MediaType)[keyof typeof MediaType];
+
+/** Documented successful share result. */
+export const ShareStatus = { Success: "success" } as const;
+/** A value from {@link ShareStatus}. */
+export type ShareStatus = (typeof ShareStatus)[keyof typeof ShareStatus];
+
+/** Helper 1.14 values. Confirm telephone and mail routing on device before use. */
+export const UrlType = { Http: 1, Tel: 2, MailTo: 3, DeepLink: 4, Sms: 5 } as const;
+/** A value from {@link UrlType}. */
+export type UrlType = (typeof UrlType)[keyof typeof UrlType];
+
+/** Portal openUrl table. Mail and phone differ from the helper constants. */
+export const PortalUrlType = { Http: 1, MailTo: 2, Tel: 3, Sms: 5 } as const;
+/** A value from {@link PortalUrlType}. */
+export type PortalUrlType = (typeof PortalUrlType)[keyof typeof PortalUrlType];
+
+/** Selection modes. Documents is reserved pending host support. */
+export const WalletPickerType = { All: 0, Cards: 1, Documents: 2 } as const;
+/** A value from {@link WalletPickerType}. */
+export type WalletPickerType = (typeof WalletPickerType)[keyof typeof WalletPickerType];
+
+/** Calendar repetition mode. */
+export const CalendarEventRecurringType = { None: 1, Daily: 2, Weekly: 3 } as const;
+/** A value from {@link CalendarEventRecurringType}. */
+export type CalendarEventRecurringType = (typeof CalendarEventRecurringType)[keyof typeof CalendarEventRecurringType];
+
+/** Anchor for a calendar reminder. */
+export const CalendarEventReminderType = { StartDate: 1, EndDate: 2 } as const;
+/** A value from {@link CalendarEventReminderType}. */
+export type CalendarEventReminderType = (typeof CalendarEventReminderType)[keyof typeof CalendarEventReminderType];
+
+/** Reminder offsets encoded as ordinal codes, not durations. */
+export const CalendarEventReminderBeforeType = {
+  FiveMinutes: 1,
+  TenMinutes: 2,
+  FifteenMinutes: 3,
+  TwentyMinutes: 4,
+  OneHour: 5,
+  TwoHours: 6,
+  OneDay: 7,
+  TwoDays: 8,
+  OneWeek: 9,
+  TwoWeeks: 10,
+} as const;
+/** A value from {@link CalendarEventReminderBeforeType}. */
+export type CalendarEventReminderBeforeType = (typeof CalendarEventReminderBeforeType)[keyof typeof CalendarEventReminderBeforeType];
+
+/** Configuration keys accepted by the v1.14 liveness wrappers. */
+export const LivenessCheckConfigurationType = {
+  FaceDetectionEnabled: 1,
+  FaceDetectionRatio: 2,
+  GlassesDetectionEnabled: 3,
+  GlassesDetectionRatio: 4,
+  FaceCentralVerticalEnabled: 5,
+  FaceCentralVerticalRatio: 6,
+  MouthDetectionEnabled: 7,
+  MouthDetectionRatio: 8,
+  EyesColorDetectionEnabled: 9,
+  EyesColorDetectionRatio: 10,
+  LightningDetectionEnabled: 11,
+  LightningDetectionRatio: 12,
+  EyesDetectionEnabled: 13,
+  EyesDetectionRatio: 14,
+  BackgroundDetectionEnabled: 15,
+  BackgroundDetectionRatio: 16,
+  HeadWearCheckEnabled: 17,
+  AllowedPhotoTypes: 18,
+  IsFemale: 19,
+  PhotoWidthInPx: 20,
+  PhotoHeightInPx: 21,
+  MaxPhotoSizeInKb: 22,
+} as const;
+/** A value from {@link LivenessCheckConfigurationType}. */
+export type LivenessCheckConfigurationType = (typeof LivenessCheckConfigurationType)[keyof typeof LivenessCheckConfigurationType];
+
+/** Local service failure categories, separate from the platform error code. */
+export const TwkErrorReason = {
+  Unavailable: "unavailable",
+  Rejected: "rejected",
+  Failed: "failed",
+  Malformed: "malformed",
+} as const;
+/** A value from {@link TwkErrorReason}. */
+export type TwkErrorReason = (typeof TwkErrorReason)[keyof typeof TwkErrorReason];
