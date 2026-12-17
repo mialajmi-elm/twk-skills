@@ -31,6 +31,14 @@ test("strict compilation, host binding, success, denial and failure", async () =
     const theme: Promise<DeviceAppearance> = new TwkService().getDeviceInfo().then(d => d.appearance)
     import { BloodType, Gender, UrlType, LivenessCheckConfigurationType as Key } from "./types/twk-enums"
     const service = new TwkService()
+    const health: Promise<string> = service.getUserHealthStatus().then(data => data.health_status)
+    const code: Promise<number> = service.V2.getUserNationality().then(data => data.nationality_code)
+    const model: Promise<string> = service.V2.getUserVehicles().then(data => data.vehicles[0].model_ar)
+    const date: Promise<string | undefined> = service.getUserVehicles().then(data => data.vehicles[0].last_periodic_inspection_date)
+    // @ts-expect-error The base vehicle shape has no localized model fields.
+    service.getUserVehicles().then(data => data.vehicles[0].model_ar)
+    // @ts-expect-error The fixture contains dependents but the helper has no such method.
+    service.getUserDependents()
     const blood: Promise<BloodType> = service.getUserBloodType().then(d => d.blood_type)
     service.getUserSponsors(18, 30, Gender.Male)
     service.openUrl("https://example.org", UrlType.Http)
@@ -191,4 +199,54 @@ test("coverage table, declared methods, JSDoc and service forwarding agree", asy
     if (sync) assert.throws(() => target[name](...args), { reason: "unavailable" })
     else await assert.rejects(target[name](...args), { reason: "unavailable" })
   }
+})
+
+test("mock endpoint annotations agree on both sides of the service", () => {
+  const ts = require("typescript")
+  function mappings(file) {
+    const source = ts.createSourceFile(file, readFileSync(join(root, "assets", file), "utf8"), ts.ScriptTarget.Latest, true)
+    const map = new Map()
+    for (const node of source.statements) {
+      for (const member of node.members ?? []) {
+        const tags = ts.getJSDocTags(member)
+        const endpoint = tags.find(tag => tag.tagName.text === "endpoint")
+        if (!endpoint) continue
+        const name = (node.name.text.startsWith("TwkV2") ? "V2." : "") + member.name.text
+        assert.ok(tags.some(tag => tag.tagName.text === "source" && tag.getText().includes("devportal.tawakkalna.sa")), name)
+        map.set(name, endpoint.comment.trim())
+      }
+    }
+    return map
+  }
+  const raw = mappings("types/twk.d.ts")
+  assert.equal(new Set(raw.values()).size, 34)
+  assert.deepEqual(mappings("twk-service.ts"), raw)
+})
+
+test("mock audit catches drift without printing fixture values", () => {
+  const script = join(root, "scripts/audit-mock-profile.mjs")
+  const sample = [
+    { path: "user_data/health_status", return: { health_status: "private-fixture" } },
+    { path: "/user_data/health_status", return: { health_status: 42 } },
+    { path: "/v2/user_data/nationality_name", return: {
+      nationality_code: 1, nationality_name_ar: "", nationality_name_en: "", unexpected: "private-fixture"
+    } },
+    { path: "user_data/dependents", return: { dependents: [] } },
+    { path: "/user_data/user_document_number", return: { document_type: 1, document_number: "fixture" } },
+    { path: "/v2/user_data/vehicles", return: { vehicles: [{ model_ar: 123 }] } },
+    { path: "/private-fixture", return: {} }
+  ]
+  const file = fixture("profile.json", JSON.stringify({ mock_endpoints: sample }))
+  const output = run(1, script, file)
+  assert.ok(!output.includes("private-fixture"))
+  const report = JSON.parse(output)
+  assert.deepEqual(report.fixtureOnly, ["/user_data/dependents"])
+  assert.equal(report.mappedMethods, 4)
+  assert.ok(report.issues.includes("Duplicate endpoint: /user_data/health_status"))
+  assert.ok(report.issues.includes("Missing: /authenticate/generatetoken"))
+  assert.ok(report.issues.includes("Unmapped endpoint at index 6"))
+  for (const path of ["/user_data/health_status", "/v2/user_data/nationality_name", "/v2/user_data/vehicles"])
+    assert.ok(report.issues.some(issue => issue.startsWith(path + ": TS")), path)
+  assert.ok(!report.issues.some(issue => issue.includes("user_document_number")))
+  run(2, script, fixture("broken.json", "invalid"))
 })
