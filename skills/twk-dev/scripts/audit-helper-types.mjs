@@ -57,7 +57,7 @@ function audit(helper, declaration, selected) {
       const member = checker.getTypeOfSymbolAtLocation(prop, file).getNonNullableType()
       if (path === "TWK.V2") members(member, path)
       else if (member.getCallSignatures().length) declared.set(path, member.getCallSignatures())
-      else if (member.flags & ts.TypeFlags.Any) issues.push(path + ": untyped member")
+      else if (member.flags & ts.TypeFlags.Any) declared.set(path, [])
     }
   }
   function visit(node) {
@@ -77,13 +77,16 @@ function audit(helper, declaration, selected) {
     const signatures = declared.get(path)
     if (!fn) issues.push(path + ": missing runtime method")
     if (!signatures) issues.push(path + ": missing declaration")
-    if (!fn || !signatures) continue
+    if (signatures?.length === 0) issues.push(path + ": untyped member")
+    if (!fn || !signatures?.length) continue
     if (!signatures.some(sig => sig.parameters.length === fn.parameters.length))
       issues.push(path + ": parameter count differs (helper " + fn.parameters.length + ")")
     for (const sig of signatures) {
       const result = sig.getReturnType()
       const payload = checker.getPromisedTypeOfPromise(result) ?? result
-      if (payload.flags & (ts.TypeFlags.Any | ts.TypeFlags.Unknown))
+      const resultField = payload.getProperty("result")
+      const untypedResult = resultField && (checker.getTypeOfSymbolAtLocation(resultField, file).flags & ts.TypeFlags.Any)
+      if (untypedResult || (payload.flags & (ts.TypeFlags.Any | ts.TypeFlags.Unknown)))
         issues.push(path + ": untyped response")
       sig.parameters.forEach((param, i) => {
         const t = checker.getTypeOfSymbolAtLocation(param, file)
