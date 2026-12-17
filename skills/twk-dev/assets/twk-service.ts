@@ -1,5 +1,6 @@
 import { DeviceAppearance, TwkErrorReason } from "./types/twk-enums";
 import type { TwkHelper, TwkV2 } from "./types/twk";
+import type { LivenessImage } from "./types/supported-technologies";
 import type { DeviceInfo, TwkResponse, TwkToken } from "./types/twk-responses";
 import type { ApiLogEntry } from "./types/performance-monitoring";
 import type { PaymentConfiguration } from "./types/payments";
@@ -46,6 +47,17 @@ async function read<T>(call: () => Promise<TwkResponse<T>>, allowEmpty = false):
     throw new TwkError(TwkErrorReason.Malformed);
   }
   return reply.result;
+}
+
+async function readLiveness(call: () => Promise<TwkResponse<LivenessImage>>): Promise<LivenessImage> {
+  const result = await read(call);
+  // Some hosts return a permission denial with HTTP 200.
+  if (typeof result === "object" && "granted" in result && result.granted === false) {
+    throw new TwkError(TwkErrorReason.Failed);
+  }
+  if (typeof result.file_name !== "string" || typeof result.data !== "string" ||
+      typeof result.mime_type !== "string") throw new TwkError(TwkErrorReason.Malformed);
+  return result;
 }
 
 function tokenOf(data: TwkToken): string {
@@ -393,17 +405,17 @@ export class TwkService {
 
   /** Check liveness using camera. Permission: livenessCheckCamera. */
   livenessCheckCamera(...args: Parameters<TwkHelper["livenessCheckCamera"]>) {
-    return read(() => this.get("livenessCheckCamera")(...args));
+    return readLiveness(() => this.get("livenessCheckCamera")(...args));
   }
 
-  /** Check liveness using image from gallery. Result fields are undocumented. Narrow before use. Returns opaque fields requiring host-specific validation. */
+  /** Check liveness using image from gallery. Permission: livenessCheckImageFromGallery. */
   livenessCheckImageFromGallery(...args: Parameters<TwkHelper["livenessCheckImageFromGallery"]>) {
-    return read(() => this.get("livenessCheckImageFromGallery")(...args));
+    return readLiveness(() => this.get("livenessCheckImageFromGallery")(...args));
   }
 
-  /** Check liveness using image from files. Result fields are undocumented. Narrow before use. Returns opaque fields requiring host-specific validation. */
+  /** Check liveness using image from files. Permission: livenessCheckImageFromFiles. */
   livenessCheckImageFromFiles(...args: Parameters<TwkHelper["livenessCheckImageFromFiles"]>) {
-    return read(() => this.get("livenessCheckImageFromFiles")(...args));
+    return readLiveness(() => this.get("livenessCheckImageFromFiles")(...args));
   }
 
   /** Scan a QR code. Treat the decoded text as untrusted. Permission: Scanning Code. */

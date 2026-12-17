@@ -57,6 +57,15 @@ test("strict compilation, host binding, success, denial and failure", async () =
   }
   assert.equal(await service.requestCameraPermission(), false)
   await assert.rejects(new TwkService().generateToken(), { reason: "unavailable" })
+  const image = { file_name: "fixture.png", data: "fixture", mime_type: "image/png" }
+  for (const operation of ["livenessCheckCamera", "livenessCheckImageFromGallery", "livenessCheckImageFromFiles"]) {
+    host[operation] = async () => ok({ granted: false })
+    await assert.rejects(service[operation](), { reason: "failed" })
+    host[operation] = async () => ok({})
+    await assert.rejects(service[operation](), { reason: "malformed" })
+    host[operation] = async () => ok(image)
+    assert.equal(await service[operation](), image)
+  }
   host.generateToken = async () => ({ success: false, result: "fixture" })
   await assert.rejects(service.generateToken(), { reason: "failed", message: "TWK call failed" })
   host.generateToken = async () => { throw Error("fixture") }
