@@ -20,7 +20,12 @@ export type TwkResponse<T> =
   | { success: true; result: T }
   | { success: false; result: TwkFailure };
 
-/** JWT result for the registered service. Never log this value. */
+/**
+ * JWT result for the registered service. Never log this value.
+ * @source {@link https://devportal.tawakkalna.sa/media/hlylfjqk/mock_profile102.json | Tawakkalna Mock Profile}
+ * @endpoint /authenticate/generatetoken
+ * @endpoint /v2/authenticate/generatetoken
+ */
 export interface TwkToken {
   token: string;
 }
