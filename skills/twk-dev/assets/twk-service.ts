@@ -1,5 +1,6 @@
+import { DeviceAppearance } from "./types/twk-enums";
 import type { TwkHelper } from "./types/twk";
-import type { TwkDeviceInfo, TwkResponse } from "./types/twk-responses";
+import type { DeviceInfo, TwkResponse } from "./types/twk-responses";
 
 type Capabilities = Pick<TwkHelper, "generateToken" | "getDeviceInfo" | "askCameraPermission">;
 
@@ -33,17 +34,20 @@ export class TwkService {
     return token;
   }
 
-  async getDeviceInfo(): Promise<TwkDeviceInfo> {
+  async getDeviceInfo(): Promise<DeviceInfo> {
     const host = this.resolveHost();
     if (typeof host?.getDeviceInfo !== "function") throw new TwkError("unavailable");
     const data = await read(() => host.getDeviceInfo!());
-    if (![1, 2, "1", "2"].includes(data.appearance) ||
+    const appearance = Object.values(DeviceAppearance).find(
+      value => data.appearance === value || data.appearance === String(value)
+    );
+    if (appearance === undefined ||
         typeof data.app_language !== "string" ||
         (data.device_model !== undefined && typeof data.device_model !== "string") ||
         (data.os_version !== undefined && typeof data.os_version !== "string")) {
       throw new TwkError("malformed");
     }
-    return data;
+    return { ...data, appearance };
   }
 
   async requestCameraPermission(): Promise<boolean> {

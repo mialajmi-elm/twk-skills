@@ -27,6 +27,8 @@ test("strict compilation, host binding, success, denial and failure", async () =
   cpSync(join(root, "assets"), dir, { recursive: true })
   const consumer = fixture("consumer.ts", `
     import { TwkService } from "./twk-service"
+    import { DeviceAppearance } from "./types/twk-enums"
+    const theme: Promise<DeviceAppearance> = new TwkService().getDeviceInfo().then(d => d.appearance)
     const token: Promise<string> = new TwkService().generateToken()
     window.TWK?.setPaymentConfiguration(["ok"], ["cancel"], "ok.html", "cancel.html")
     // @ts-expect-error The callback lists cannot be strings.
@@ -46,7 +48,13 @@ test("strict compilation, host binding, success, denial and failure", async () =
   }
   const service = new TwkService(() => host)
   assert.equal(await service.generateToken(), "fixture")
-  assert.equal((await service.getDeviceInfo()).appearance, "2")
+  const { DeviceAppearance } = require(join(dir, "out/types/twk-enums.js"))
+  for (const value of Object.values(DeviceAppearance)) {
+    for (const appearance of [value, String(value)]) {
+      host.getDeviceInfo = async () => ok({ appearance, app_language: "ar" })
+      assert.equal((await service.getDeviceInfo()).appearance, value)
+    }
+  }
   assert.equal(await service.requestCameraPermission(), false)
   await assert.rejects(new TwkService().generateToken(), { reason: "unavailable" })
   host.generateToken = async () => ({ success: false, result: "fixture" })
